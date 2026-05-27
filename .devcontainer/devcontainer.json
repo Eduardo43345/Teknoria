@@ -1,0 +1,27 @@
+{
+    "name": "Minecraft Server",
+    "image": "mcr.microsoft.com/devcontainers/java:21",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "true",
+            "installOhMyZsh": "true",
+            "upgradePackages": "true"
+        }
+    },
+    "postCreateCommand": "chmod +x server/start.sh",
+    "portsAttributes": {
+        "25565": {
+            "label": "Minecraft Server",
+            "onAutoForward": "notify"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "redhat.java",
+                "vscjava.vscode-java-debug",
+                "vscjava.vscode-java-test"
+            ]
+        }
+    }
+}
