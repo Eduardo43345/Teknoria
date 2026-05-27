@@ -9,7 +9,7 @@ Este repositório contém os arquivos essenciais para configurar e executar um s
   - `server/eula.txt`: Arquivo de aceitação da EULA do Minecraft (já configurado para `eula=true`).
   - `server/server.properties`: Arquivo de configuração principal do servidor. **Configurado para `server-ip=0.0.0.0` para compatibilidade com ambientes de contêiner como o GitHub Codespaces.**
   - `server/start.bat`: Script de inicialização para sistemas Windows.
-  - `server/start.sh`: Script de inicialização para sistemas Linux.
+  - `server/start.py`: Script de inicialização em Python para sistemas Linux (incluindo Codespaces).
   - `server/mods/`: Diretório onde você deve colocar seus arquivos `.jar` de **mods** NeoForge.
   - `server/plugins/`: Diretório onde você deve colocar seus arquivos `.jar` de **plugins** Bukkit/Spigot/Paper.
 - `.devcontainer/`: Contém a configuração para o GitHub Codespaces.
@@ -31,8 +31,6 @@ Siga os passos abaixo para configurar e iniciar seu servidor:
     ```
 
 2.  **Ajustar a RAM (Memória RAM):**
-    Os scripts de inicialização (`start.bat` e `start.sh`) estão configurados por padrão para usar 4GB de RAM (`-Xmx4G`) como máximo e 2GB (`-Xms2G`) como mínimo. Você pode ajustar esses valores de acordo com a quantidade de RAM disponível em sua máquina e a necessidade do seu servidor.
-
     -   **Para Windows (`start.bat`):**
         Abra o arquivo `start.bat` com um editor de texto (como o Bloco de Notas) e modifique a linha:
         ```batch
@@ -40,38 +38,24 @@ Siga os passos abaixo para configurar e iniciar seu servidor:
         ```
         Altere `4G` para a quantidade máxima de RAM que deseja alocar (ex: `8G` para 8GB) e `2G` para a quantidade mínima (ex: `4G` para 4GB).
 
-    -   **Para Linux (`start.sh`):**
-        Abra o arquivo `start.sh` com um editor de texto (como o `nano` ou `vi`) e modifique a linha:
-        ```bash
-        java -Xmx4G -Xms2G -jar server.jar nogui
+    -   **Para Linux (incluindo Codespaces - `start.py`):**
+        Abra o arquivo `server/start.py` com um editor de texto e modifique as variáveis `MIN_RAM` e `MAX_RAM` no início do script:
+        ```python
+        MIN_RAM = "2G"  # Mínimo de RAM (ex: 2G para 2GB)
+        MAX_RAM = "4G"  # Máximo de RAM (ex: 4G para 4GB)
         ```
-        Altere `4G` e `2G` da mesma forma que no Windows.
+        Altere os valores entre aspas para a quantidade desejada (ex: `"8G"` para 8GB).
 
 3.  **Onde Colocar Mods e Plugins:**
     -   **Mods NeoForge:** Coloque todos os arquivos `.jar` dos seus mods NeoForge dentro da pasta `server/mods/`.
     -   **Plugins Bukkit/Spigot/Paper:** Coloque todos os arquivos `.jar` dos seus plugins dentro da pasta `server/plugins/`.
 
-4.  **Permissões (Apenas Linux e Codespaces):**
-    No Linux (incluindo Codespaces), você precisará dar permissão de execução ao script `start.sh`:
-    ```bash
-    chmod +x server/start.sh
-    ```
-    **No Codespaces, esta etapa é executada automaticamente pelo `devcontainer.json` após a criação do ambiente.**
-
-5.  **Iniciar o Servidor:**
+4.  **Iniciar o Servidor:**
     -   **No Windows:** Dê um duplo clique no arquivo `start.bat` dentro da pasta `server/`.
-    -   **No Linux (Terminal):** Abra um terminal, navegue até a pasta `server/` e execute o script:
-        ```bash
-        cd server/
-        ./start.sh
-        ```
-    -   **No GitHub Codespaces:**
-        1.  Abra o repositório no Codespaces.
-        2.  O ambiente será configurado automaticamente (incluindo Java 21 e permissões).
-        3.  Abra o terminal no Codespaces (Terminal -> New Terminal).
-        4.  Navegue até a pasta do servidor: `cd server/`
-        5.  Inicie o servidor: `./start.sh`
-        6.  O Codespaces detectará automaticamente a porta `25565` e perguntará se você deseja encaminhá-la. **Confirme o encaminhamento da porta.**
+    -   **No Linux (Terminal ou GitHub Codespaces):**
+        1.  Abra um terminal e navegue até a pasta do servidor: `cd server/`
+        2.  Execute o script Python: `python3 start.py`
+        3.  No Codespaces, ele detectará automaticamente a porta `25565` e perguntará se você deseja encaminhá-la. **Confirme o encaminhamento da porta.**
 
     A primeira inicialização pode demorar um pouco, pois o servidor irá gerar os arquivos de mundo e outras configurações.
 

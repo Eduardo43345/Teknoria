@@ -8,7 +8,7 @@
             "upgradePackages": "true"
         }
     },
-    "postCreateCommand": "chmod +x server/start.sh",
+
     "portsAttributes": {
         "25565": {
             "label": "Minecraft Server",
